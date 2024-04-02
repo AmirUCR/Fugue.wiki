@@ -54,7 +54,7 @@ We recommend opening a [tmux](https://chat.openai.com/share/e22d5e25-04c9-414d-9
 
 1. In ALLEGRO, we run [DIAMOND](https://github.com/bbuchfink/diamond) to find orthogroups of *S. cerevisiae* genes of interest across all other species. Navigate to `src/utils/diamond`. Ensure you have the diamond python package installed in a conda environment called 'diamond' (alternatively, modify the name of the environment in which diamond is installed in the shell script `0_just_run_this.sh`). Place the `.faa` amino acid file for *S. cerevisiae* (or your reference species of interest) in `inputs/reference`. You may find `saccharomyces_cerevisiae.faa` under `data/fourdbs_concat/proteomes/saccharomyces_cerevisiae.faa`. Simply copy this file and place it under `src/utils/diamond/inputs/reference`.
 
-1. Modify `make_proteome_config.yaml` to point to the correct FULL PATH of the CDS and proteome files for your reference species, as you see in the provided example configuration file that I used for myself.
+1. Modify `src/utils/diamond/make_proteome_config.yaml` to point to the correct FULL PATH of the CDS and proteome files for your reference species, as you see in the provided example configuration file that I used for myself.
 
 1. Navigate to the root directory and run FUGUE again `python src/main.py`. Select option 10 to run DIAMOND. This will generate `Orthogroups.tsv` and removes orthogroups with < 30% protein identity. It will also generate a species list called `fourdbs_hi_input_species.csv` under `data/fourdbs_concat/`.
 
