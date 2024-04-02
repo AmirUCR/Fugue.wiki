@@ -44,22 +44,22 @@ For steps 1 and 4, visit [this Google Drive shared folder](https://drive.google.
 We recommend opening a [tmux](https://chat.openai.com/share/e22d5e25-04c9-414d-9661-a5b69aafd5dc) session at this point as downloading and processing this data may take a couple of hours. When you open a tmux session simply by typing `tmux`, you may have to switch to the fugue conda environment again. After doing so, simply run `$ python src/main.py` and continue with the instruction below. While FUGUE is running, you may abandon the tmux session (doing so will not stop the program as it will run in the background) by pressing CTRL + B, then D. To switch back to your session and continue working with FUGUE, type `tmux attach -t 0` where 0 is your tmux sessions. To see a list of all sessions, type `tmux list-sessions`. To kill session 0, type `tmux kill-session -t 0`.
 
 ## Running FUGUE
-Run `$ python src/main.py` and download 1 through 4 (or simply choose just option 5).
+* Run `$ python src/main.py` and download 1 through 4 (or simply choose just option 5).
 
-If you are preparing data for [ALLEGRO](https://github.com/ucrbioinfo/allegro), when all files are downloaded, you may create CDS files from GFF using option 7 (otherwise, skip 6 and 7). These CDS files are such that the intron/exon boundaries in each gene are separated by a pipe `|` character. ALLEGRO ignores gRNAs with pipes in their sequence.
+* If you are preparing data for [ALLEGRO](https://github.com/ucrbioinfo/allegro), when all files are downloaded, you may create CDS files from GFF using option 7 (otherwise, skip 6 and 7). These CDS files are such that the intron/exon boundaries in each gene are separated by a pipe `|` character. ALLEGRO ignores gRNAs with pipes in their sequence.
 
-Select option 8 and then 9 to merge the downloaded files and remove duplicates. Run option 8 regardless of whether you downloaded from a single database, or multiple databases in options 1-5.
+* Select option 8 and then 9 to merge the downloaded files and remove duplicates. Run option 8 regardless of whether you downloaded from a single database, or multiple databases in options 1-5.
 
-In ALLEGRO, we run [DIAMOND](https://github.com/bbuchfink/diamond) to find orthogroups of *S. cerevisiae* genes of interest across all other species. Navigate to `src/utils/diamond`. Ensure you have the diamond python package installed in a conda environment called 'diamond' (alternatively, modify the name of the environment in which diamond is installed in the shell script `0_just_run_this.sh`). Place the `.faa` amino acid file for *S. cerevisiae* (or your reference species of interest) in `inputs/reference`. You may find `saccharomyces_cerevisiae.faa` under `data/fourdbs_concat/proteomes/saccharomyces_cerevisiae.faa`. Simply copy this file and place it under `src/utils/diamond/inputs/reference`.
+* In ALLEGRO, we run [DIAMOND](https://github.com/bbuchfink/diamond) to find orthogroups of *S. cerevisiae* genes of interest across all other species. Navigate to `src/utils/diamond`. Ensure you have the diamond python package installed in a conda environment called 'diamond' (alternatively, modify the name of the environment in which diamond is installed in the shell script `0_just_run_this.sh`). Place the `.faa` amino acid file for *S. cerevisiae* (or your reference species of interest) in `inputs/reference`. You may find `saccharomyces_cerevisiae.faa` under `data/fourdbs_concat/proteomes/saccharomyces_cerevisiae.faa`. Simply copy this file and place it under `src/utils/diamond/inputs/reference`.
 
-Modify `make_proteome_config.yaml` to point to the correct FULL PATH of the CDS and proteome files for your reference species, as you see in the provided example configuration file that I used for myself.
+* Modify `make_proteome_config.yaml` to point to the correct FULL PATH of the CDS and proteome files for your reference species, as you see in the provided example configuration file that I used for myself.
 
-Navigate to the root directory and run FUGUE again `python src/main.py`. Select option 10 to run DIAMOND. This will generate `Orthogroups.tsv` and removes orthogroups with < 30% protein identity. It will also generate a species list called `fourdbs_hi_input_species.csv` under `data/fourdbs_concat/`.
+* Navigate to the root directory and run FUGUE again `python src/main.py`. Select option 10 to run DIAMOND. This will generate `Orthogroups.tsv` and removes orthogroups with < 30% protein identity. It will also generate a species list called `fourdbs_hi_input_species.csv` under `data/fourdbs_concat/`.
 
-Navigate to `src/utils/ortholog_finder` and set the `reference_species` name and `gene_names` in the `config.yaml` file.
+* Navigate to `src/utils/ortholog_finder` and set the `reference_species` name and `gene_names` in the `config.yaml` file.
 
-Navigate to the root directory and run FUGUE again `python src/main.py`. Select option 11 to generate fasta files for each species with only the genes of interest and their orthologs under `orthogroups/`.
+* Navigate to the root directory and run FUGUE again `python src/main.py`. Select option 11 to generate fasta files for each species with only the genes of interest and their orthologs under `orthogroups/`.
 
-Run FUGUE one last time and select option 12 if you previously selected option 7. This will create orthologous gene files with pipe delimiters derived from GFF files.
+* Run FUGUE one last time and select option 12 if you previously selected option 7. This will create orthologous gene files with pipe delimiters derived from GFF files.
 
-The files we used for all ALLEGRO experiments are under `data/fourdbs_concat/ortho_from_gff` and `data/fourdbs_concat/fourdbs_input_species.csv`. We copied the directory `data/fourdbs_concat/ortho_from_gff` and placed it under `ALLEGRO/input` and copied the CSV file and placed it in the same place.
+* The files we used for all ALLEGRO experiments are under `data/fourdbs_concat/ortho_from_gff` and `data/fourdbs_concat/fourdbs_input_species.csv`. We copied the directory `data/fourdbs_concat/ortho_from_gff` and placed it under `ALLEGRO/input` and copied the CSV file and placed it in the same place.
