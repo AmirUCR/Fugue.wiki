@@ -44,6 +44,8 @@ For steps 1 and 4, visit [this Google Drive shared folder](https://drive.google.
 We recommend opening a [tmux](https://chat.openai.com/share/e22d5e25-04c9-414d-9661-a5b69aafd5dc) session at this point as downloading and processing this data may take a couple of hours. When you open a tmux session simply by typing `tmux`, you may have to switch to the fugue conda environment again. After doing so, simply run `$ python src/main.py` and continue with the instruction below. While FUGUE is running, you may abandon the tmux session (doing so will not stop the program as it will run in the background) by pressing CTRL + B, then D. To switch back to your session and continue working with FUGUE, type `tmux attach -t 0` where 0 is your tmux session. To see a list of all sessions, type `tmux list-sessions`. To kill session 0, type `tmux kill-session -t 0`.
 
 ## Running FUGUE
+* To get the data used in ALLEGRO, run `$ python src/main.py` and enter 13. You may now leave the processes to run in the background and skip everything below. When finished, read the last bullet point at the bottom of this page. If you are using FUGUE for other purposes, continue reading.
+
 * Run `$ python src/main.py` and download 1 through 4 (or simply choose just option 5).
 
 * If you are preparing data for [ALLEGRO](https://github.com/ucrbioinfo/allegro), when all files are downloaded, you may create CDS files from GFF using option 7 (otherwise, skip 6 and 7). These CDS files are such that the intron/exon boundaries in each gene are separated by a pipe `|` character. ALLEGRO ignores gRNAs with pipes in their sequence.
