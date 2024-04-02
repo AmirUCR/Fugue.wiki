@@ -1,1 +1,1 @@
-Back to [the landing page](https://github.com/AmirUCR/Fugue)
+Back to [the landing page](https://github.com/AmirUCR/Fugue).
