@@ -1,5 +1,5 @@
 # Prologue
-This tutorial was tested on Ubuntu 20.04.6 LTS. If you get stuck, or it becomes too confusing, it's because it is. Please go ahead and create an issue and we will help you out 👍 . Note that you do not need this program to use ALLEGRO as we provide all the data in that repository.
+This tutorial was tested on Ubuntu 20.04.6 LTS. If you get stuck, or it becomes too confusing, it's because it is. Please go ahead and create an issue and we will help you out 👍. Note that you do not need this program to use ALLEGRO as we provide all the data in that repository.
 
 1. First, download Miniconda [https://docs.conda.io/en/main/miniconda.html](https://docs.conda.io/en/main/miniconda.html)
 2. Clone this repository by either clicking on the green "Code" button on the top right of this page and clicking "Download ZIP," or by `$ git clone https://github.com/AmirUCR/Fugue.git` in your desired directory.
